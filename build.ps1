@@ -35,3 +35,20 @@ if (-not $strip) {
 Move-Item -Force -Path build/libreflectcpp.so -Destination build/debug_libreflectcpp.so
 & $strip --strip-all -o build/libreflectcpp.so build/debug_libreflectcpp.so
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+$stageDir = "build/qpm_include"
+if (Test-Path $stageDir) {
+    Remove-Item -Recurse -Force $stageDir
+}
+New-Item -ItemType Directory -Force $stageDir | Out-Null
+Copy-Item -Recurse -Force include/* $stageDir
+$vcpkgInclude = "build/vcpkg_installed/arm64-android/include"
+foreach ($item in @("toml++", "yaml-cpp", "msgpack", "msgpack.h", "pugixml.hpp", "pugiconfig.hpp")) {
+    $src = Join-Path $vcpkgInclude $item
+    if (Test-Path $src) {
+        Copy-Item -Recurse -Force $src $stageDir
+    } else {
+        Write-Error "Expected vcpkg header path not found: $src"
+        exit 1
+    }
+}

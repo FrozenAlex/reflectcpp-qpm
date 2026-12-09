@@ -41,5 +41,5 @@
   "dependencies": {},
   "devDependencies": {},
   "dependenciesDirectory": "extern",
-  "sharedDirectory": "include"
+  "sharedDirectory": "build/qpm_include"
 }
