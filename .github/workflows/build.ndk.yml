@@ -75,6 +75,7 @@ jobs:
         pattern="lib${module_id}*.so"
         files=( $pattern )
         echo "NAME=${files[0]}" >> ${GITHUB_OUTPUT}
+        echo "BUILD_ID=$(readelf -n ${files[0]} | grep -Po "(?<=Build ID: )[0-9a-f]+")" >> ${GITHUB_OUTPUT}
 
     - name: Upload artifact
       uses: actions/upload-artifact@v7
@@ -104,6 +105,8 @@ jobs:
       uses: softprops/action-gh-release@v3
       with:
         tag_name: ${{ github.ref_name }}
+        body: |
+          Build ID: ${{ steps.libname.outputs.BUILD_ID }}
         generate_release_notes: true
         files: |
           ./build/${{ steps.libname.outputs.NAME }}
