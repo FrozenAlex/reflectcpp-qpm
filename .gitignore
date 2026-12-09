@@ -100,6 +100,7 @@ MANIFEST
 # qpm
 extern
 *.qmod
+*.qpkg
 !qpm.json
 !qpm.shared.json
 !mod.template.json
@@ -111,6 +112,7 @@ site/
 # qpm
 extern
 *.qmod
+*.qpkg
 !qpm.json
 !qpm.shared.json
 !qpm2.json

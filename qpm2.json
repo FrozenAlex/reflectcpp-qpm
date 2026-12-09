@@ -3,9 +3,16 @@
   "id": "reflectcpp",
   "version": "0.25.0",
   "additionalData": {
-    "description": "",
-    "license": "",
+    "description": "A Utility library for parsing various data types",
+    "author": "getml",
+    "license": "MIT",
     "url": "https://github.com/kodenamekrak/reflectcpp-qpm"
+  },
+  "compileOptions": {
+    "systemIncludes": [
+      "",
+      "rfl/thirdparty"
+    ]
   },
   "workspace": {
     "scripts": {
