@@ -113,6 +113,7 @@ site/
 extern
 *.qmod
 *.qpkg
+ndkpath.txt
 !qpm.json
 !qpm.shared.json
 !qpm2.json
